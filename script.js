@@ -63,11 +63,37 @@
     return `+7 (${digits.slice(1, 4)}) ${digits.slice(4, 7)}-${digits.slice(7, 9)}-${digits.slice(9)}`;
   }
 
+  async function addRecaptchaToken(data, signal) {
+    if (!config.recaptchaSiteKey) return;
+    const api = window.grecaptcha;
+    if (!api?.ready) throw new Error("reCAPTCHA is unavailable");
+
+    let abort;
+    const stopped = new Promise((_, reject) => {
+      abort = () => reject(signal.reason);
+      signal.addEventListener("abort", abort, { once: true });
+      if (signal.aborted) abort();
+    });
+
+    try {
+      const token = await Promise.race([
+        stopped,
+        new Promise(resolve => api.ready(resolve)).then(() =>
+          api.execute(config.recaptchaSiteKey, { action: `lead_${data.get("kind")}` }),
+        ),
+      ]);
+      data.set("recaptcha_token", token);
+    } finally {
+      signal.removeEventListener("abort", abort);
+    }
+  }
+
   async function requestLead(data, signal) {
     data.set("action", "lec_send_lead");
     data.set("nonce", leadNonce ?? "");
 
     const options = { method: "POST", body: data, headers: { Accept: "application/json" }, signal };
+    await addRecaptchaToken(data, signal);
     const response = await fetch(config.leadEndpoint, options);
     const result = await response.json();
 
@@ -83,6 +109,7 @@
 
     leadNonce = fresh.data.nonce;
     data.set("nonce", leadNonce);
+    await addRecaptchaToken(data, signal);
     const retry = await fetch(config.leadEndpoint, options);
     return retry.json();
   }

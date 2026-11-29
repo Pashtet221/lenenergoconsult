@@ -23,6 +23,49 @@ function lec_object_types() {
 	return array( 'Земельный участок', 'Частный дом', 'Объект в СНТ', 'Коммерческий объект', 'Производственный объект', 'Другое' );
 }
 
+function lec_recaptcha_site_key() {
+	if ( ! defined( 'MY_RECAPTCHA_SECRET_KEY' ) || ! MY_RECAPTCHA_SECRET_KEY ) {
+		return '';
+	}
+	return defined( 'MY_RECAPTCHA_SITE_KEY' ) ? MY_RECAPTCHA_SITE_KEY : '6LfSs10tAAAAAODgMKwJp-RfhajUZUzPl5byADvM';
+}
+
+function lec_verify_recaptcha( $kind ) {
+	if ( ! lec_recaptcha_site_key() ) {
+		return;
+	}
+
+	$token = lec_lead_post( 'recaptcha_token' );
+	if ( '' === $token || strlen( $token ) > 8192 ) {
+		wp_send_json_error( array( 'message' => 'Не удалось пройти проверку reCAPTCHA. Обновите страницу и повторите отправку.' ), 422 );
+	}
+
+	$response = wp_remote_post(
+		'https://www.google.com/recaptcha/api/siteverify',
+		array(
+			'timeout' => 5,
+			'body'    => array(
+				'secret'   => MY_RECAPTCHA_SECRET_KEY,
+				'response' => $token,
+			),
+		)
+	);
+	if ( is_wp_error( $response ) || 200 !== wp_remote_retrieve_response_code( $response ) ) {
+		wp_send_json_error( array( 'message' => 'Проверка reCAPTCHA временно недоступна. Повторите попытку или позвоните нам.' ), 503 );
+	}
+
+	$result = json_decode( wp_remote_retrieve_body( $response ), true );
+	$hostname = strtolower( (string) wp_parse_url( home_url(), PHP_URL_HOST ) );
+	if ( true !== ( $result['success'] ?? false )
+		|| ! empty( $result['error-codes'] )
+		|| 'lead_' . $kind !== ( $result['action'] ?? '' )
+		|| $hostname !== strtolower( $result['hostname'] ?? '' )
+		|| ! is_numeric( $result['score'] ?? null )
+		|| (float) $result['score'] < 0.5 ) {
+		wp_send_json_error( array( 'message' => 'Не удалось пройти проверку reCAPTCHA. Повторите попытку или позвоните нам.' ), 422 );
+	}
+}
+
 function lec_handle_lead() {
 	if ( 'POST' !== ( $_SERVER['REQUEST_METHOD'] ?? '' ) ) {
 		wp_send_json_error( array( 'message' => 'Для отправки используйте форму на сайте.' ), 405 );
@@ -82,6 +125,8 @@ function lec_handle_lead() {
 	if ( get_transient( $rate_key ) ) {
 		wp_send_json_error( array( 'message' => 'Эта заявка уже обработана. Повторите попытку чуть позже.' ), 429 );
 	}
+
+	lec_verify_recaptcha( $kind );
 
 	set_transient( $rate_key, 1, 30 );
 	if ( ! wp_mail( $recipient, 'ЛенЭнергоКонсалт — ' . $subject, implode( "\n", $lines ) ) ) {

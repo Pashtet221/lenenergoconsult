@@ -26,7 +26,19 @@ add_action( 'after_setup_theme', 'lec_setup' );
 function lec_assets() {
 	$version = wp_get_theme( get_template() )->get( 'Version' );
 	wp_enqueue_style( 'lec-site', lec_asset( 'styles.css' ), array(), $version );
-	wp_enqueue_script( 'lec-site', lec_asset( 'script.js' ), array(), $version, array( 'in_footer' => true, 'strategy' => 'defer' ) );
+	$dependencies = array();
+	$recaptcha_key = lec_recaptcha_site_key();
+	if ( $recaptcha_key ) {
+		wp_enqueue_script(
+			'lec-recaptcha',
+			add_query_arg( 'render', $recaptcha_key, 'https://www.google.com/recaptcha/api.js' ),
+			array(),
+			null,
+			array( 'in_footer' => true, 'strategy' => 'defer' )
+		);
+		$dependencies[] = 'lec-recaptcha';
+	}
+	wp_enqueue_script( 'lec-site', lec_asset( 'script.js' ), $dependencies, $version, array( 'in_footer' => true, 'strategy' => 'defer' ) );
 
 	wp_localize_script(
 		'lec-site',
@@ -34,6 +46,7 @@ function lec_assets() {
 		array(
 			'leadEndpoint' => admin_url( 'admin-ajax.php' ),
 			'nonce'        => wp_create_nonce( 'lec_lead' ),
+			'recaptchaSiteKey' => $recaptcha_key,
 		)
 	);
 }
