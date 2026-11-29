@@ -1,3 +1,14 @@
+<?php
+$reviews = array(
+	array( 'Игорь', 'И', 28, 'Спасибо огромное команде за проделанную работу. Работа выполнена под ключ. На этапе работы с Ленэнерго - полное сопровождение договора от и до (увеличение мощности по льготной ставке, решение возникших вопросов). На этапе фактического подключения - приезд специалиста в оговоренное время, качество работы, чистота после окончания работ.' ),
+	array( 'светлана макарова', 'СМ', 27, 'Огромная благодарность .все работы выполнены качественно , оперативно .очень довольны .всем рекомендуем.' ),
+	array( 'Елена Черемхина', 'ЕЧ', 25, 'Заключала договор на увеличение мощности на дачном участке. На все вопросы отвечают профессиональные специалисты, ответов не приходится долго ждать, максимум - полчаса. Связь - мессенджеры, телефон (для меня ещё плюс - не нужно ездить в офис). Договор с Россетями исполнен, "мощность на участке". Спасибо всем специалистам компании,' ),
+	array( 'Дмитрий М', 'ДМ', 17, 'Обратился за подключением электричества и остался доволен. Вопрос с тремя фазами решили без лишней волокиты: всё объяснили простым языком, помогли с документами и держали в курсе на каждом этапе. Сначала немного переживал из-за предоплаты незнакомой компании, но опасения оказались напрасными. Благодаря подсказанному варианту ещё и заметно сэкономил. Рекомендую.' ),
+	array( 'виктор з.', 'ВЗ', 14, 'Ребята Мастера своего дела!!!!Сделали всё на высшем уровне . Рекомендую на все 100 %Контролировали до самого конца,пока не загорелась лампочка в гараже))) Спасибо им огромное)))' ),
+	array( 'Светлые истории', 'СИ', 12, 'На нашем участке надо было осуществить технологическое присоединение - увеличили мощности. Мастера всё сделали профессионально и аккуратно, слаженно работали. Всё сделали чисто и красиво. Столб установили, щиток и кабеля- мы довольны работой. К Тому же ответили на все наши вопросы по поводу дальнейших наших действий. Мы рады, что выбрали Вас. Спасибо!' ),
+	array( 'Кирилл филипидис', 'КФ', 10, 'Лучшая команда профессионалов, Владимир и Валентин действительно знают, чем они занимаются. Я обратился по вопросу увеличения мощности, сразу получил очень качественную консультацию, далее заключил договор и уже от моего имени отправили заявку в Ленэнерго. Меня вели на каждом этапе, объяснили как получить пульт, прислали письмо с инструкцией, с которой разберётся даже ребенок. Ленэнерго установили счётчик не на ближайшую опору, но и тут меня не бросили, а от моего имени писали обращения в Ленэнерго, чтобы устранили косяк. В общем, я ни сколько не пожелал, что обратился в эту компанию, многие могут делать бизнес, но сделать этот бизнес качественно могут только единицы. Поэтому я желаю команде Ленэнерго Консалт только процветания, Вы делаете действительно нужное дело, упрощаете жизнь обычных людей!!!! Очень рекомендую эту компанию всем, кто хочет подключить электричество к себе на участок без проблем!!!!! Спасибо большое!!!' ),
+);
+?>
 <section class="reviews" id="reviews" aria-labelledby="reviews-title">
       <div class="container">
         <div class="section-heading">
@@ -5,39 +16,22 @@
           <a class="review-source" href="<?php echo esc_url( lec_setting( 'reviews_url' ) ); ?>" target="_blank" rel="noopener">Яндекс Карты&nbsp; · &nbsp;5,0&nbsp;&nbsp;&nbsp; <span class="external-arrow" aria-hidden="true"></span></a>
         </div>
         <div class="review-track" id="review-track" tabindex="0" aria-label="Карточки отзывов">
-          <article class="review-card">
-            <header class="review-header">
-              <img class="avatar" src="<?php echo esc_url( lec_asset( 'assets/review-maria.png' ) ); ?>" width="48" height="48" alt="" loading="lazy">
-              <div class="review-author"><h3>Мария Соколова</h3><time datetime="2025-11-20">20 ноября 2025</time></div>
-              <div class="rating"><img src="<?php echo esc_url( lec_asset( 'assets/rating-star.svg' ) ); ?>" alt="">5,0</div>
-            </header>
-            <p>Компания помогла разобраться с документами после раздела участка. Подключение заняло около полугода. Всё это время сотрудники сообщали, на каком этапе работы.</p>
-            <a href="<?php echo esc_url( lec_setting( 'reviews_url' ) ); ?>" target="_blank" rel="noopener">Читать отзыв <span class="external-arrow" aria-hidden="true"></span></a>
-          </article>
-          <article class="review-card">
-            <header class="review-header">
-              <img class="avatar" src="<?php echo esc_url( lec_asset( 'assets/review-yulia.png' ) ); ?>" width="48" height="48" alt="" loading="lazy">
-              <div class="review-author"><h3>Юля Набокова</h3><time datetime="2025-11-20">20 ноября 2025</time></div>
-              <div class="rating"><img src="<?php echo esc_url( lec_asset( 'assets/rating-star.svg' ) ); ?>" alt="">5,0</div>
-            </header>
-            <p>Подключали 15 кВт по льготе для многодетной семьи. Менеджер объяснил порядок действий, а документы удалось передать дистанционно.</p>
-            <a href="<?php echo esc_url( lec_setting( 'reviews_url' ) ); ?>" target="_blank" rel="noopener">Читать отзыв <span class="external-arrow" aria-hidden="true"></span></a>
-          </article>
-          <article class="review-card">
-            <header class="review-header">
-              <img class="avatar" src="<?php echo esc_url( lec_asset( 'assets/review-vera.png' ) ); ?>" width="48" height="48" alt="" loading="lazy">
-              <div class="review-author"><h3>Вера Максименко</h3><time datetime="2025-11-20">20 ноября 2025</time></div>
-              <div class="rating"><img src="<?php echo esc_url( lec_asset( 'assets/rating-star.svg' ) ); ?>" alt="">5,0</div>
-            </header>
-            <p>Помогли составить заявку на подключение участка и сопровождали процесс до получения документов от энергоснабжающей организации.</p>
-            <a href="<?php echo esc_url( lec_setting( 'reviews_url' ) ); ?>" target="_blank" rel="noopener">Читать отзыв <span class="external-arrow" aria-hidden="true"></span></a>
-          </article>
+          <?php foreach ( $reviews as list( $author, $initials, $day, $review_text ) ) : ?>
+            <article class="review-card">
+              <header class="review-header">
+                <span class="avatar review-initials" aria-hidden="true"><?php echo esc_html( $initials ); ?></span>
+                <div class="review-author"><h3><?php echo esc_html( $author ); ?></h3><time datetime="<?php echo esc_attr( sprintf( '11-%02d', $day ) ); ?>"><?php echo esc_html( $day . ' ноября' ); ?></time></div>
+                <div class="rating"><img src="<?php echo esc_url( lec_asset( 'assets/rating-star.svg' ) ); ?>" alt="">5,0</div>
+              </header>
+              <p><?php echo esc_html( $review_text ); ?></p>
+              <a href="<?php echo esc_url( lec_setting( 'reviews_url' ) ); ?>" target="_blank" rel="noopener">Отзывы на Яндекс Картах <span class="external-arrow" aria-hidden="true"></span></a>
+            </article>
+          <?php endforeach; ?>
         </div>
         <div class="review-pagination" aria-label="Выбрать отзыв" hidden>
-          <img src="<?php echo esc_url( lec_asset( 'assets/review-pagination.svg' ) ); ?>" alt="">
-          <button type="button" aria-label="Первый отзыв" aria-controls="review-track" aria-pressed="true"></button>
-          <button type="button" aria-label="Второй отзыв" aria-controls="review-track" aria-pressed="false"></button>
-          <button type="button" aria-label="Третий отзыв" aria-controls="review-track" aria-pressed="false"></button>
+          <?php foreach ( $reviews as $index => $review ) : ?>
+            <button type="button" aria-label="<?php echo esc_attr( 'Отзыв — ' . $review[0] ); ?>" aria-controls="review-track" aria-pressed="<?php echo 0 === $index ? 'true' : 'false'; ?>"></button>
+          <?php endforeach; ?>
         </div>
       </div>
     </section>

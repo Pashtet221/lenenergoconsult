@@ -150,7 +150,6 @@
 
     function updatePagination(index) {
       currentReview = index;
-      pagination.classList.toggle("changed", index !== 0);
       reviewButtons.forEach((button, position) => button.setAttribute("aria-pressed", String(position === index)));
     }
 
@@ -158,6 +157,7 @@
       if (index === currentReview && animate) return;
       updatePagination(index);
       if (reviewScroll.matches) {
+        reviews.forEach(card => { card.inert = false; });
         const left = reviewTrack.scrollLeft + reviews[index].getBoundingClientRect().left - reviewTrack.getBoundingClientRect().left;
         reviewTrack.scrollTo({ left, behavior: animate && !reduceMotion.matches ? "smooth" : "instant" });
         return;
@@ -168,6 +168,7 @@
       desktopAnimations = [];
       const ordered = [...reviews.slice(index), ...reviews.slice(0, index)];
       reviewTrack.append(...ordered);
+      ordered.forEach((card, position) => { card.inert = position >= 3; });
 
       if (!before) return;
       const after = ordered.map(card => card.getBoundingClientRect().left);
@@ -199,6 +200,7 @@
       placeReview((next + reviews.length) % reviews.length);
     });
 
+    placeReview(0, false);
     pagination.hidden = false;
     reviewButtons.forEach((button, index) => button.addEventListener("click", () => placeReview(index)));
     reviewScroll.addEventListener("change", () => {
