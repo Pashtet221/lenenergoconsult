@@ -5,6 +5,11 @@
 
 defined( 'ABSPATH' ) || exit;
 
+$recaptcha_config = __DIR__ . '/recaptcha.local.php';
+if ( is_readable( $recaptcha_config ) ) {
+	require_once $recaptcha_config;
+}
+
 require_once __DIR__ . '/inc/settings.php';
 require_once __DIR__ . '/inc/leads.php';
 
