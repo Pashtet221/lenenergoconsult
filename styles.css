@@ -185,11 +185,6 @@ select.line-field option { color: var(--ink); background: var(--white); }
 .review-pagination.changed button::before { content: ""; display: block; width: 8px; height: 8px; margin-inline: auto; border-radius: 50%; background: #c5cbd0; }
 .review-pagination.changed button[aria-pressed="true"]::before { background: var(--blue); width: 12px; height: 12px; }
 
-.review-widget.review-card { display: block; min-height: 0; max-width: 610px; margin: 16px auto 0; }
-.review-widget summary { color: var(--blue); font-weight: 600; line-height: 24px; cursor: pointer; }
-.review-widget iframe { display: block; width: 100%; height: clamp(440px, 75vh, 800px); margin-top: 16px; border: 1px solid #e6e6e6; border-radius: 8px; background: var(--white); }
-.review-widget > a { display: inline-block; margin-top: 10px; font-size: 14px; }
-
 .contacts { background: var(--ink); padding-block: 56px; }
 .contact-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 .contact-card { min-height: 428px; padding: 32px; border-radius: 15px; background: var(--blue); }
@@ -230,8 +225,9 @@ select.line-field option { color: var(--ink); background: var(--white); }
 .menu-panel:not([hidden]) { animation: appear .18s ease-out both; }
 
 @keyframes appear { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes highlight-review { from { opacity: .68; } to { opacity: 1; } }
-.review-track.changing .review-card { animation: highlight-review .24s ease-out both; }
+@media (min-width: 741px) {
+  .review-track { overflow: clip; touch-action: pan-y pinch-zoom; }
+}
 @media (hover: hover) {
   .button:hover { background: var(--blue-hover); }
   .button:hover img { transform: translate(2px, -2px); }
