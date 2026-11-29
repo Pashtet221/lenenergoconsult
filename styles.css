@@ -177,7 +177,16 @@ select.line-field option { color: var(--ink); background: var(--white); }
 .review-author h3 { font-size: 18px; font-weight: 600; line-height: 24px; }
 .review-author time { display: block; margin-top: 2px; font-size: 14px; color: #626c76; line-height: 20px; }
 .rating { color: #835800; display: flex; align-items: center; gap: 6px; min-width: 48px; padding-top: 2px; font-size: 14px; font-weight: 600; line-height: 20px; }
-.review-card p { font-size: 16px; line-height: 24px; margin: 20px 0 14px; }
+.review-card p {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+  overflow: hidden;
+  max-height: 120px;
+  font-size: 16px;
+  line-height: 24px;
+  margin: 20px 0 14px;
+}
 .review-card > a { align-self: flex-start; margin-top: auto; color: var(--blue); font-weight: 600; line-height: 24px; }
 .review-pagination { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; margin: 16px auto 0; }
 .review-pagination button { display: grid; place-items: center; width: 32px; height: 36px; padding: 0; border: 0; background: transparent; }
