@@ -1,0 +1,83 @@
+<?php
+/**
+ * Receives public application forms over WordPress AJAX.
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+function lec_lead_post( $key ) {
+	if ( ! isset( $_POST[ $key ] ) || ! is_string( $_POST[ $key ] ) ) {
+		return '';
+	}
+	return sanitize_text_field( wp_unslash( $_POST[ $key ] ) );
+}
+
+function lec_lead_nonce() {
+	nocache_headers();
+	wp_send_json_success( array( 'nonce' => wp_create_nonce( 'lec_lead' ) ) );
+}
+add_action( 'wp_ajax_lec_lead_nonce', 'lec_lead_nonce' );
+add_action( 'wp_ajax_nopriv_lec_lead_nonce', 'lec_lead_nonce' );
+
+function lec_handle_lead() {
+	if ( 'POST' !== ( $_SERVER['REQUEST_METHOD'] ?? '' ) ) {
+		wp_send_json_error( array( 'message' => 'Для отправки используйте форму на сайте.' ), 405 );
+	}
+	if ( ! wp_verify_nonce( lec_lead_post( 'nonce' ), 'lec_lead' ) ) {
+		wp_send_json_error( array( 'code' => 'expired_nonce' ), 403 );
+	}
+
+	$kind  = lec_lead_post( 'kind' );
+	$name  = lec_lead_post( 'name' );
+	$phone = preg_replace( '/[^0-9]/', '', lec_lead_post( 'phone' ) );
+
+	if ( ! in_array( $kind, array( 'estimate', 'callback' ), true )
+		|| ! preg_match( '/^.{1,100}$/usD', $name )
+		|| ! preg_match( '/^7[0-9]{10}$/D', $phone )
+		|| '1' !== lec_lead_post( 'consent' )
+		|| '' !== lec_lead_post( 'company_website' ) ) {
+		wp_send_json_error( array( 'message' => 'Проверьте имя, телефон и согласие на обработку данных.' ), 422 );
+	}
+
+	$phone = sprintf( '+7 (%s) %s-%s-%s', substr( $phone, 1, 3 ), substr( $phone, 4, 3 ), substr( $phone, 7, 2 ), substr( $phone, 9, 2 ) );
+	$lines = array( 'Имя: ' . $name, 'Телефон: ' . $phone );
+
+	if ( 'estimate' === $kind ) {
+		$subject = 'Заявка на расчёт стоимости';
+		$object  = lec_lead_post( 'object_type' );
+		$power   = lec_lead_post( 'power' );
+		if ( ! preg_match( '/^.{1,120}$/usD', $object )
+			|| ! is_numeric( $power ) || (float) $power < 0.01 || (float) $power > 1000000 ) {
+			wp_send_json_error( array( 'message' => 'Укажите тип объекта и мощность в кВт.' ), 422 );
+		}
+		$lines[] = 'Тип объекта: ' . $object;
+		$lines[] = 'Мощность, кВт: ' . $power;
+	} else {
+		$subject = 'Заявка на обратный звонок';
+		$topic   = lec_lead_post( 'topic' );
+		if ( preg_match( '/^.{1,150}$/usD', $topic ) ) {
+			$lines[] = 'Тема: ' . $topic;
+		}
+	}
+
+	$recipient = lec_setting( 'lead_email' ) ?: get_option( 'admin_email' );
+	if ( ! is_email( $recipient ) ) {
+		wp_send_json_error( array( 'message' => 'Не удалось отправить заявку. Позвоните нам.' ), 503 );
+	}
+
+	$ip = isset( $_SERVER['REMOTE_ADDR'] ) ? (string) $_SERVER['REMOTE_ADDR'] : '';
+	$rate_key = 'lec_lead_' . hash_hmac( 'sha256', $ip . '|' . $phone . '|' . $kind, wp_salt( 'nonce' ) );
+	if ( get_transient( $rate_key ) ) {
+		wp_send_json_error( array( 'message' => 'Эта заявка уже обработана. Повторите попытку чуть позже.' ), 429 );
+	}
+
+	set_transient( $rate_key, 1, 30 );
+	if ( ! wp_mail( $recipient, 'ЛенЭнергоКонсалт — ' . $subject, implode( "\n", $lines ) ) ) {
+		delete_transient( $rate_key );
+		wp_send_json_error( array( 'message' => 'Не удалось отправить заявку. Попробуйте ещё раз или позвоните нам.' ), 502 );
+	}
+
+	wp_send_json_success();
+}
+add_action( 'wp_ajax_lec_send_lead', 'lec_handle_lead' );
+add_action( 'wp_ajax_nopriv_lec_send_lead', 'lec_handle_lead' );
