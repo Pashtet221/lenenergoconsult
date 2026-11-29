@@ -185,6 +185,11 @@ select.line-field option { color: var(--ink); background: var(--white); }
 .review-pagination.changed button::before { content: ""; display: block; width: 8px; height: 8px; margin-inline: auto; border-radius: 50%; background: #c5cbd0; }
 .review-pagination.changed button[aria-pressed="true"]::before { background: var(--blue); width: 12px; height: 12px; }
 
+.review-widget.review-card { display: block; min-height: 0; max-width: 610px; margin: 16px auto 0; }
+.review-widget summary { color: var(--blue); font-weight: 600; line-height: 24px; cursor: pointer; }
+.review-widget iframe { display: block; width: 100%; height: clamp(440px, 75vh, 800px); margin-top: 16px; border: 1px solid #e6e6e6; border-radius: 8px; background: var(--white); }
+.review-widget > a { display: inline-block; margin-top: 10px; font-size: 14px; }
+
 .contacts { background: var(--ink); padding-block: 56px; }
 .contact-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 .contact-card { min-height: 428px; padding: 32px; border-radius: 15px; background: var(--blue); }
@@ -196,8 +201,8 @@ select.line-field option { color: var(--ink); background: var(--white); }
 .contact-card dd { font-size: 20px; line-height: 24px; }
 .contact-card .contact-phones { display: grid; justify-items: start; font-size: 26px; font-weight: 600; line-height: 32px; margin-top: 9px; }
 .route-link { display: inline-block; margin-top: 38px; font-weight: 600; line-height: 20px; }
-.map { position: relative; min-height: 300px; overflow: hidden; border-radius: 15px; background: #dcdedb; }
-.map img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.map { position: relative; min-height: 500px; overflow: hidden; border-radius: 15px; background: #dcdedb; }
+.map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 
 .footer { min-height: 472px; background: #101010; padding: 76px 0; }
 .footer-main { display: grid; grid-template-columns: 50.95% 25.48% minmax(0, 1fr); min-height: 251px; }
@@ -354,7 +359,7 @@ select.line-field option { color: var(--ink); background: var(--white); }
   .contact-card dd { font-size: 17px; overflow-wrap: anywhere; }
   .contact-card .contact-phones { font-size: 23px; line-height: 30px; }
   .route-link { margin-top: 25px; }
-  .map { min-height: 250px; }
+  .map { min-height: 340px; }
   .footer { padding: 42px 0 32px; min-height: 0; }
   .footer-main { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); min-height: 0; gap: 20px 14px; padding-bottom: 24px; }
   .footer-about { grid-column: 1 / -1; }

@@ -9,6 +9,14 @@
           </dl>
           <a class="route-link" href="<?php echo esc_url( lec_setting( 'map_url' ) ); ?>" target="_blank" rel="noopener">Построить маршрут <span class="external-arrow" aria-hidden="true"></span></a>
         </div>
-        <a class="map" href="<?php echo esc_url( lec_setting( 'map_url' ) ); ?>" target="_blank" rel="noopener" aria-label="Открыть карту проезда"><img src="<?php echo esc_url( lec_asset( 'assets/contact-map.png' ) ); ?>" alt="" loading="lazy"></a>
+        <div class="map">
+          <iframe
+            src="https://yandex.ru/map-widget/v1/?um=constructor%3Aed67a452b21817fd1e1bc553884ab1130347ce64cfe925298f31e25cf1229616&amp;source=constructor"
+            title="Карта проезда к ЛенЭнергоКонсалт"
+            width="100%"
+            height="500"
+            loading="lazy"
+            allowfullscreen></iframe>
+        </div>
       </div>
     </section>

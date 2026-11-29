@@ -39,5 +39,15 @@
           <button type="button" aria-label="Второй отзыв" aria-controls="review-track" aria-pressed="false"></button>
           <button type="button" aria-label="Третий отзыв" aria-controls="review-track" aria-pressed="false"></button>
         </div>
+        <details class="review-card review-widget">
+          <summary>Все отзывы на Яндекс Картах</summary>
+          <iframe
+            src="https://yandex.ru/maps-reviews-widget/154634449466?comments"
+            title="Отзывы о ЛенЭнергоКонсалт на Яндекс Картах"
+            width="560"
+            height="800"
+            loading="lazy"></iframe>
+          <a href="<?php echo esc_url( lec_setting( 'reviews_url' ) ); ?>" target="_blank" rel="noopener">ЛенЭнергоКонсалт на Яндекс Картах <span class="external-arrow" aria-hidden="true"></span></a>
+        </details>
       </div>
     </section>
