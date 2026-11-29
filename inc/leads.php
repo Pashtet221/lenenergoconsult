@@ -19,6 +19,10 @@ function lec_lead_nonce() {
 add_action( 'wp_ajax_lec_lead_nonce', 'lec_lead_nonce' );
 add_action( 'wp_ajax_nopriv_lec_lead_nonce', 'lec_lead_nonce' );
 
+function lec_object_types() {
+	return array( 'Земельный участок', 'Частный дом', 'Объект в СНТ', 'Коммерческий объект', 'Производственный объект', 'Другое' );
+}
+
 function lec_handle_lead() {
 	if ( 'POST' !== ( $_SERVER['REQUEST_METHOD'] ?? '' ) ) {
 		wp_send_json_error( array( 'message' => 'Для отправки используйте форму на сайте.' ), 405 );
@@ -42,11 +46,19 @@ function lec_handle_lead() {
 	$phone = sprintf( '+7 (%s) %s-%s-%s', substr( $phone, 1, 3 ), substr( $phone, 4, 3 ), substr( $phone, 7, 2 ), substr( $phone, 9, 2 ) );
 	$lines = array( 'Имя: ' . $name, 'Телефон: ' . $phone );
 
+	$email = isset( $_POST['email'] ) && is_string( $_POST['email'] ) ? trim( wp_unslash( $_POST['email'] ) ) : '';
+	if ( '' !== $email ) {
+		if ( strlen( $email ) > 254 || ! is_email( $email ) ) {
+			wp_send_json_error( array( 'message' => 'Проверьте адрес электронной почты.' ), 422 );
+		}
+		$lines[] = 'Электронная почта: ' . $email;
+	}
+
 	if ( 'estimate' === $kind ) {
 		$subject = 'Заявка на расчёт стоимости';
 		$object  = lec_lead_post( 'object_type' );
 		$power   = lec_lead_post( 'power' );
-		if ( ! preg_match( '/^.{1,120}$/usD', $object )
+		if ( ! in_array( $object, lec_object_types(), true )
 			|| ! is_numeric( $power ) || (float) $power < 0.01 || (float) $power > 1000000 ) {
 			wp_send_json_error( array( 'message' => 'Укажите тип объекта и мощность в кВт.' ), 422 );
 		}

@@ -7,6 +7,7 @@
       <div hidden><input type="text" name="company_website" tabindex="-1" autocomplete="off"></div>
       <label class="dialog-field">Ваше имя<input type="text" name="name" required autocomplete="name" maxlength="100"></label>
       <label class="dialog-field">Номер телефона<input type="tel" name="phone" required autocomplete="tel" maxlength="26"></label>
+      <label class="dialog-field">Электронная почта (необязательно)<input type="email" name="email" autocomplete="email" maxlength="254"></label>
       <div class="consent"><input id="request-consent" type="checkbox" name="consent" value="1" required><label for="request-consent">Согласие на обработку персональных данных</label></div>
       <button class="button dialog-submit" type="submit" disabled>Отправить заявку</button>
       <p class="form-status" aria-live="polite" role="status"></p>

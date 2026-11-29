@@ -15,10 +15,16 @@
           <h2 id="estimate-title">Расчёт стоимости подключения</h2>
           <div class="estimate-fields">
             <div hidden><input type="text" name="company_website" tabindex="-1" autocomplete="off"></div>
-            <input class="line-field" type="text" name="object_type" aria-label="Тип объекта" placeholder="Тип объекта" required maxlength="120">
+            <select class="line-field" name="object_type" aria-label="Тип объекта" required>
+              <option value="" selected disabled>Тип объекта</option>
+              <?php foreach ( lec_object_types() as $type ) : ?>
+                <option value="<?php echo esc_attr( $type ); ?>"><?php echo esc_html( $type ); ?></option>
+              <?php endforeach; ?>
+            </select>
             <input class="line-field" type="number" name="power" aria-label="Необходимая мощность, кВт" placeholder="Необходимая мощность, кВт" inputmode="decimal" min="0.01" max="1000000" step="any" required>
             <input class="line-field" type="text" name="name" aria-label="Ваше имя" placeholder="Ваше имя" autocomplete="name" required maxlength="100">
             <input class="line-field" type="tel" name="phone" aria-label="Номер телефона" placeholder="Номер телефона" autocomplete="tel" required maxlength="26">
+            <input class="line-field" type="email" name="email" aria-label="Электронная почта (необязательно)" placeholder="Электронная почта (необязательно)" autocomplete="email" maxlength="254">
           </div>
           <button class="button estimate-submit" type="submit" disabled>Рассчитать <img src="<?php echo esc_url( lec_asset( 'assets/estimate-arrow.svg' ) ); ?>" alt=""></button>
           <div class="consent"><input id="estimate-consent" type="checkbox" name="consent" value="1" required><label for="estimate-consent">Согласие на обработку персональных данных</label></div>

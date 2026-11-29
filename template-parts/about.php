@@ -18,12 +18,17 @@
           </div>
         </div>
         <dl class="stats">
-          <div><dt>300+</dt><dd>Реализованных&nbsp; проектов</dd></div>
-          <div><dt>12</dt><dd>Лет работы</dd></div>
-          <div><dt>10+</dt><dd>Специалистов<br> в штате</dd></div>
-          <div><dt>3250</dt><dd>Клиентов получили<br> подключение по льготной ставке</dd></div>
+          <div><dt><span class="visually-hidden">300+</span><span data-count aria-hidden="true">300+</span></dt><dd>Реализованных&nbsp; проектов</dd></div>
+          <div><dt><span class="visually-hidden">12</span><span data-count aria-hidden="true">12</span></dt><dd>Лет работы</dd></div>
+          <div><dt><span class="visually-hidden">10+</span><span data-count aria-hidden="true">10+</span></dt><dd>Специалистов<br> в штате</dd></div>
+          <div><dt><span class="visually-hidden">3250</span><span data-count aria-hidden="true">3250</span></dt><dd>Клиентов получили<br> подключение по льготной ставке</dd></div>
         </dl>
       </div>
     </section>
 
-<div class="partners"><img src="<?php echo esc_url( lec_asset( 'assets/partners.png' ) ); ?>" alt="Логотипы партнёров ЛенЭнергоКонсалт" loading="lazy"></div>
+<div class="partners">
+      <div class="partners-track">
+        <img src="<?php echo esc_url( lec_asset( 'assets/partners.png' ) ); ?>" width="1783" height="127" alt="Логотипы партнёров ЛенЭнергоКонсалт" loading="lazy">
+        <img src="<?php echo esc_url( lec_asset( 'assets/partners.png' ) ); ?>" width="1783" height="127" alt="" aria-hidden="true" loading="lazy">
+      </div>
+    </div>
