@@ -55,6 +55,21 @@
     else dialogTrigger?.focus();
   });
 
+  const privacyDialog = document.querySelector("#privacy-dialog");
+  let privacyTrigger;
+
+  document.querySelectorAll("[data-privacy]").forEach(link => {
+    link.addEventListener("click", event => {
+      event.preventDefault();
+      privacyTrigger = link;
+      privacyDialog.scrollTop = 0;
+      privacyDialog.showModal();
+    });
+  });
+
+  privacyDialog.querySelector(".dialog-close").addEventListener("click", () => privacyDialog.close());
+  privacyDialog.addEventListener("close", () => privacyTrigger?.focus());
+
   function formatPhone(value) {
     let digits = value.replace(/\D/g, "");
     if (digits.length === 11 && digits.startsWith("8")) digits = "7" + digits.slice(1);

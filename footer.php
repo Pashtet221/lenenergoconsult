@@ -19,12 +19,13 @@
           <a href="<?php echo esc_url( lec_setting( 'max_url' ) ); ?>" target="_blank" rel="noopener" aria-label="MAX"><img src="<?php echo esc_url( lec_asset( 'assets/max-light.svg' ) ); ?>" alt=""></a>
           <a href="<?php echo esc_url( lec_setting( 'dzen_url' ) ); ?>" target="_blank" rel="noopener" aria-label="Дзен"><img src="<?php echo esc_url( lec_asset( 'assets/dzen-light.svg' ) ); ?>" alt=""></a>
         </div>
-        <div class="footer-legal"><span>© <?php echo esc_html( wp_date( 'Y' ) ); ?> Ленэнергоконсалт</span><a href="<?php echo esc_url( get_privacy_policy_url() ?: 'https://ленэнергоконсалт.рф/#:~:text=Политика%20конфиденциальности' ); ?>">Политика конфиденциальности</a></div>
+        <div class="footer-legal"><span>© <?php echo esc_html( wp_date( 'Y' ) ); ?> Ленэнергоконсалт</span><a href="#privacy-dialog" data-privacy aria-haspopup="dialog" aria-controls="privacy-dialog">Политика конфиденциальности</a></div>
       </div>
     </div>
   </footer>
 
   <?php get_template_part( 'template-parts/request-dialog' ); ?>
+  <?php get_template_part( 'template-parts/privacy-dialog' ); ?>
   <?php wp_footer(); ?>
 </body>
 </html>

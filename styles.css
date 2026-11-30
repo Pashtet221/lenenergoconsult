@@ -231,6 +231,15 @@ select.line-field option { color: var(--ink); background: var(--white); }
 .request-dialog h2 { padding-right: 28px; font-size: 28px; line-height: 1.2; }
 .request-service { margin-top: 8px; color: #49535d; }
 .dialog-close { position: absolute; top: 12px; right: 12px; border: 0; border-radius: 8px; width: 42px; height: 42px; background: var(--light); font-size: 26px; line-height: 1; }
+.consent-policy, .privacy-dialog a { text-decoration: underline; text-underline-offset: 3px; }
+.consent-policy { display: inline-block; margin-top: 4px; font-weight: 600; }
+.request-dialog .consent-policy, .privacy-dialog a { color: var(--blue); }
+.privacy-dialog { width: min(100% - 32px, 760px); overflow-y: auto; overscroll-behavior: contain; padding: clamp(20px, 4vw, 32px); line-height: 1.55; }
+.privacy-dialog h2 { font-size: clamp(21px, 4vw, 28px); padding-right: 42px; }
+.privacy-dialog h3 { margin-top: 20px; font-size: 18px; }
+.privacy-dialog p, .privacy-dialog ul { margin-top: 8px; }
+.privacy-dialog ul { padding-left: 22px; }
+.privacy-dialog a { overflow-wrap: anywhere; }
 .dialog-field { display: grid; gap: 5px; margin-top: 16px; }
 .dialog-field input { min-width: 0; border: 1px solid #a3acb6; border-radius: 7px; padding: 10px; }
 .dialog-submit { margin-top: 20px; min-height: 46px; width: 100%; border-radius: 8px; }

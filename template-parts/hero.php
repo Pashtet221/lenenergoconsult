@@ -27,7 +27,7 @@
             <input class="line-field" type="email" name="email" aria-label="Электронная почта (необязательно)" placeholder="Электронная почта (необязательно)" autocomplete="email" maxlength="254">
           </div>
           <button class="button estimate-submit" type="submit" disabled>Рассчитать <img src="<?php echo esc_url( lec_asset( 'assets/estimate-arrow.svg' ) ); ?>" alt=""></button>
-          <div class="consent"><input id="estimate-consent" type="checkbox" name="consent" value="1" required><label for="estimate-consent">Согласие на обработку персональных данных</label></div>
+          <div class="consent"><input id="estimate-consent" type="checkbox" name="consent" value="1" required><span><label for="estimate-consent">Согласие на обработку персональных данных</label><br><a class="consent-policy" href="#privacy-dialog" data-privacy aria-haspopup="dialog" aria-controls="privacy-dialog">Политика конфиденциальности</a></span></div>
           <p class="form-status" aria-live="polite" role="status"></p>
         </form>
       </div>
