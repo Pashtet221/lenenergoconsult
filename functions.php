@@ -11,6 +11,12 @@ if ( is_readable( $recaptcha_config ) ) {
 }
 
 require_once __DIR__ . '/inc/settings.php';
+$amocrm_config = __DIR__ . '/amocrm.local.php';
+if ( is_readable( $amocrm_config ) ) {
+	require_once $amocrm_config;
+}
+
+require_once __DIR__ . '/inc/amocrm.php';
 require_once __DIR__ . '/inc/leads.php';
 
 function lec_setup() {

@@ -25,3 +25,17 @@ define( 'MY_RECAPTCHA_SECRET_KEY', 'YOUR_RECAPTCHA_V3_SECRET' );
 ```
 
 Ключи должны поддерживать reCAPTCHA v3 и домен сайта. До настройки секретного ключа формы работают в прежнем режиме.
+
+## amoCRM
+
+Разместите рядом с `functions.php` файл `amocrm.local.php`:
+
+```php
+<?php
+defined( 'ABSPATH' ) || exit;
+
+define( 'LEC_AMOCRM_ACCOUNT', 'SUBDOMAIN' );
+define( 'LEC_AMOCRM_TOKEN', 'ACCESS_TOKEN' );
+```
+
+Укажите только поддомен рабочего аккаунта (часть адреса перед `.amocrm.ru`). Обе формы создают сделку и связанный контакт. Тип объекта, мощность или тема звонка включаются в название сделки. Уведомления на почту продолжают отправляться.

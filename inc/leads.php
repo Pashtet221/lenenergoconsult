@@ -107,18 +107,18 @@ function lec_handle_lead() {
 		}
 		$lines[] = 'Тип объекта: ' . $object;
 		$lines[] = 'Мощность, кВт: ' . $power;
+		$crm_title = $subject . ' — ' . $object . ', ' . $power . ' кВт';
 	} else {
 		$subject = 'Заявка на обратный звонок';
 		$topic   = lec_lead_post( 'topic' );
+		$crm_title = $subject;
 		if ( preg_match( '/^.{1,150}$/usD', $topic ) ) {
 			$lines[] = 'Тема: ' . $topic;
+			$crm_title .= ' — ' . $topic;
 		}
 	}
 
 	$recipient = lec_setting( 'lead_email' ) ?: get_option( 'admin_email' );
-	if ( ! is_email( $recipient ) ) {
-		wp_send_json_error( array( 'message' => 'Не удалось отправить заявку. Позвоните нам.' ), 503 );
-	}
 
 	$ip = isset( $_SERVER['REMOTE_ADDR'] ) ? (string) $_SERVER['REMOTE_ADDR'] : '';
 	$rate_key = 'lec_lead_' . hash_hmac( 'sha256', $ip . '|' . $phone . '|' . $kind, wp_salt( 'nonce' ) );
@@ -129,7 +129,9 @@ function lec_handle_lead() {
 	lec_verify_recaptcha( $kind );
 
 	set_transient( $rate_key, 1, 30 );
-	if ( ! wp_mail( $recipient, 'ЛенЭнергоКонсалт — ' . $subject, implode( "\n", $lines ) ) ) {
+	$mail_sent = is_email( $recipient ) && wp_mail( $recipient, 'ЛенЭнергоКонсалт — ' . $subject, implode( "\n", $lines ) );
+	$crm_sent  = lec_send_amocrm_lead( $crm_title, $name, $phone, $email );
+	if ( ! $mail_sent && ! $crm_sent ) {
 		delete_transient( $rate_key );
 		wp_send_json_error( array( 'message' => 'Не удалось отправить заявку. Попробуйте ещё раз или позвоните нам.' ), 502 );
 	}
