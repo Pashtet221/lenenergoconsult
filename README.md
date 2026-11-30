@@ -28,14 +28,6 @@ define( 'MY_RECAPTCHA_SECRET_KEY', 'YOUR_RECAPTCHA_V3_SECRET' );
 
 ## amoCRM
 
-Разместите рядом с `functions.php` файл `amocrm.local.php`:
+Скопируйте `amocrm.example.php` в `amocrm.local.php` рядом с `functions.php` и заполните `LEC_AMOCRM_TOKEN`. Файл `amocrm.local.php` исключён из Git.
 
-```php
-<?php
-defined( 'ABSPATH' ) || exit;
-
-define( 'LEC_AMOCRM_ACCOUNT', 'SUBDOMAIN' );
-define( 'LEC_AMOCRM_TOKEN', 'ACCESS_TOKEN' );
-```
-
-Укажите только поддомен рабочего аккаунта (часть адреса перед `.amocrm.ru`). Обе формы создают сделку и связанный контакт. Тип объекта, мощность или тема звонка включаются в название сделки. Уведомления на почту продолжают отправляться.
+Обе формы создают сделку и связанный контакт. Тип объекта, мощность или тема звонка включаются в название сделки. Уведомления на почту продолжают отправляться.
