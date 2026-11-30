@@ -21,7 +21,7 @@ function lec_setting_fields() {
 				'phone_main'    => array( 'Основной телефон', 'text', '+7 (911) 925-21-10' ),
 				'phone_extra'   => array( 'Второй телефон', 'text', '+7 (812) 925-21-10' ),
 				'public_email'  => array( 'Почта на сайте', 'email', 'info@lenenergoconsult.ru' ),
-				'lead_email'    => array( 'Почта для заявок (по умолчанию — почта администратора)', 'email', '' ),
+				'lead_email'    => array( 'Почта для заявок', 'email', 'iamkost@yandex.ru' ),
 				'address'       => array( 'Адрес', 'text', 'Санкт-Петербург, Киевская улица, 6' ),
 				'map_url'       => array( 'Карта проезда', 'url', 'https://yandex.ru/maps/org/lenenergokonsalt/154634449466/?ll=30.320266%2C59.902898&z=17.09' ),
 				'reviews_url'   => array( 'Отзывы на Яндекс Картах', 'url', 'https://yandex.ru/maps/org/lenenergokonsalt/154634449466/reviews/' ),
@@ -41,6 +41,16 @@ function lec_setting( $key ) {
 	}
 	return '';
 }
+
+function lec_update_lead_email() {
+	if ( get_theme_mod( 'lec_lead_email_updated_20261130' ) ) {
+		return;
+	}
+
+	set_theme_mod( 'lec_lead_email', 'iamkost@yandex.ru' );
+	set_theme_mod( 'lec_lead_email_updated_20261130', true );
+}
+add_action( 'after_setup_theme', 'lec_update_lead_email' );
 
 function lec_services() {
 	return array(
