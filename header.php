@@ -10,6 +10,33 @@
   'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
   })(window,document,'script','dataLayer','GTM-W9925NZL');</script>
   <!-- End Google Tag Manager -->
+  <!-- Yandex.Metrika counter -->
+  <script>
+  (function (m, e, t, r, i) {
+    m[i] = m[i] || function () { (m[i].a = m[i].a || []).push(arguments); };
+    m[i].l = Date.now();
+
+    for (var j = 0; j < e.scripts.length; j++) {
+      if (e.scripts[j].src === r) return;
+    }
+
+    var tag = e.createElement(t);
+    var first = e.getElementsByTagName(t)[0];
+    tag.async = true;
+    tag.src = r;
+    first.parentNode.insertBefore(tag, first);
+  })(window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+
+  ym(97753170, "init", {
+    webvisor: true,
+    clickmap: true,
+    referrer: document.referrer,
+    url: location.href,
+    accurateTrackBounce: true,
+    trackLinks: true
+  });
+  </script>
+  <!-- /Yandex.Metrika counter -->
   <?php wp_head(); ?>
 </head>
 <body id="top" <?php body_class(); ?>>
@@ -18,6 +45,7 @@
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
   <?php wp_body_open(); ?>
+  <noscript><div><img src="https://mc.yandex.ru/watch/97753170" style="position:absolute;left:-9999px" alt=""></div></noscript>
   <header class="site-header">
     <div class="container header-main">
       <a class="brand" href="<?php echo esc_url( lec_section_url( 'top' ) ); ?>"><strong><span>ЛЕНЭНЕРГО</span>КОНСАЛТ</strong><small>Подключение к электросетям</small></a>
